@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useCallback, useRef, useEffect } from 'react';
+import { FiArrowUpRight } from 'react-icons/fi';
 import proj1 from '../assets/proj1.jpg';
 import proj3 from '../assets/proj3.jpg';
 import proj5 from '../assets/proj5.jpg';
@@ -26,6 +27,82 @@ import proj27 from '../assets/proj27.png';
 import proj28 from '../assets/proj28.png';
 import proj29 from '../assets/proj29.png';
 import proj30 from '../assets/proj30.png';
+
+import stratskye from '../assets/stratskye.webp';
+import whatTheTruck from '../assets/what-the-truck.webp';
+import zenylitics from '../assets/zenylitics.webp';
+import tasq from '../assets/tasq.webp';
+import rotaryHospitality from '../assets/rotary-hospitality.webp';
+import milhousingNetwork from '../assets/milhousing-network.webp';
+import m1PerformanceGroup from '../assets/m1-performance-group.webp';
+import theAcctaxCompany from '../assets/the-acctax-company.webp';
+
+const featuredProjects = [
+  {
+    img: stratskye,
+    title: "Stratskye",
+    frameworks: "Next JS",
+    category: "nextjs",
+    description: "A B2B marketing site for SaaS and AI companies with animated storytelling, case studies and interactive ROI calculators.",
+    link: "https://stratskye.com/"
+  },
+  {
+    img: whatTheTruck,
+    title: "What The Truck",
+    frameworks: "React JS",
+    category: "react",
+    description: "A partner network connecting businesses with veteran service organizations through sponsorships and live events.",
+    link: "https://www.whatthetruck.live/"
+  },
+  {
+    img: zenylitics,
+    title: "Zenylitics",
+    frameworks: "WordPress",
+    category: "wordpress",
+    description: "A consulting site showing how contact centers can use conversation data to identify customer needs and improve service.",
+    link: "https://zenylitics.com/"
+  },
+  {
+    img: tasq,
+    title: "Tasq",
+    frameworks: "Vue JS",
+    category: "vue",
+    description: "An AI platform for oil and gas teams to search operational data, build models and automate workflows.",
+    link: "https://tasq.io/"
+  },
+  {
+    img: rotaryHospitality,
+    title: "Rotary Hospitality",
+    frameworks: "Shopify",
+    category: "shopify",
+    description: "An online store for hotel and resort teams to shop for bedding, bath products and dining supplies.",
+    link: "https://rotaryhospitality.com/en-us"
+  },
+  {
+    img: milhousingNetwork,
+    title: "MilHousing Network",
+    frameworks: "WordPress",
+    category: "wordpress",
+    description: "A relocation resource for military families with base search, local real estate guidance and PCS planning tools.",
+    link: "https://milhousingnetwork.com/"
+  },
+  {
+    img: m1PerformanceGroup,
+    title: "M1 Performance Group",
+    frameworks: "WordPress",
+    category: "wordpress",
+    description: "A performance coaching site featuring Evan Marks' training programs, speaking engagements and coaching resources.",
+    link: "https://m1performancegroup.com/"
+  },
+  {
+    img: theAcctaxCompany,
+    title: "The Acctax Company",
+    frameworks: "WordPress",
+    category: "wordpress",
+    description: "A Toronto accounting firm's site with service guides, a sales tax calculator and a quick start form for new clients.",
+    link: "https://theacctaxco.com/"
+  },
+];
 
 // Lazy Image Component with Intersection Observer
 const LazyImage = React.memo(({ src, alt, className, priority = false }) => {
@@ -107,8 +184,6 @@ LazyImage.displayName = 'LazyImage';
 
 // Optimized Project Card Component
 const ProjectCard = React.memo(({ project, index, isVisible }) => {
-  const [isHovered, setIsHovered] = useState(false);
-  
   // Only render if visible (for virtual scrolling effect)
   if (!isVisible) {
     return (
@@ -119,18 +194,14 @@ const ProjectCard = React.memo(({ project, index, isVisible }) => {
   }
 
   return (
-    <div 
-      className="flex-shrink-0 w-full"
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-    >
-      <div className="bg-gray-900 rounded-2xl overflow-hidden shadow-2xl transform transition-all duration-300 hover:scale-105 hover:shadow-3xl border border-gray-800">
-        <div className="relative h-48 sm:h-56 md:h-64 group overflow-hidden">
+    <div className="flex-shrink-0 w-full">
+      <div className="group relative h-full bg-gray-900 rounded-2xl overflow-hidden shadow-2xl transform transition-all duration-300 hover:scale-105 hover:shadow-3xl border border-gray-800">
+        <div className="relative aspect-[8/5] overflow-hidden">
           {project.img ? (
             <LazyImage
               src={project.img}
               alt={project.title}
-              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+              className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-110"
               priority={index < 3} // First 3 images load immediately
             />
           ) : (
@@ -138,33 +209,23 @@ const ProjectCard = React.memo(({ project, index, isVisible }) => {
               {project.title}
             </div>
           )}
-          
-          {/* Hover overlay with better performance */}
-          <div className={`absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent transition-opacity duration-300 ${
-            isHovered ? 'opacity-100' : 'opacity-0'
-          }`}></div>
-          
-          {/* Action button */}
-          <div className={`absolute bottom-4 left-4 right-4 transform transition-all duration-300 ${
-            isHovered ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'
-          }`}>
-            {project.link && (
+        </div>
+
+        <div className="p-6">
+          <h3 className="text-xl font-bold text-white mb-3">
+            {project.link ? (
               <a
                 href={project.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-orange-500 to-red-500 text-white rounded-lg hover:from-orange-600 hover:to-red-600 transition-all duration-200 font-semibold shadow-lg"
+                className="flex items-center justify-between gap-2 hover:text-orange-400 focus-visible:text-orange-400 after:absolute after:inset-0"
               >
-                →
-                Visit Site
+                {project.title}
+                <FiArrowUpRight aria-hidden="true" className="shrink-0 text-orange-400" />
               </a>
-            )}
-          </div>
-        </div>
-        
-        <div className="p-6">
-          <h3 className="text-xl font-bold text-white mb-3 line-clamp-2">{project.title}</h3>
-          
+            ) : project.title}
+          </h3>
+
           <div className="space-y-3">
             <div className="flex flex-wrap gap-2">
               {project.frameworks.split(', ').map((framework, idx) => (
@@ -174,7 +235,7 @@ const ProjectCard = React.memo(({ project, index, isVisible }) => {
               ))}
             </div>
             
-            <p className="text-gray-300 text-sm leading-relaxed line-clamp-3">
+            <p className="text-gray-300 text-sm leading-relaxed">
               {project.description}
             </p>
           </div>
@@ -222,7 +283,7 @@ const Work = () => {
   }, []);
 
   // Memoized and optimized projects data
-  const projects = useMemo(() => ({
+  const existingProjects = useMemo(() => ({
     wordpress: [
       {
         img: proj23,
@@ -411,24 +472,35 @@ const Work = () => {
         description: "A Netflix clone using Firebase for authentication and TMDB API for movie data.",
         link: "https://netflix-clone-psi-three-66.vercel.app/"
       }
-    ],
-    nextjs: []
+    ]
   }), []);
 
-  const categories = useMemo(() => [
-    { id: 'all', label: 'All Projects', count: Object.values(projects).flat().length },
-    { id: 'wordpress', label: 'WordPress', count: projects.wordpress.length },
-    { id: 'backend', label: 'Backend', count: projects.backend.length },
-    { id: 'react', label: 'React JS', count: projects.react.length },
-    { id: 'nextjs', label: 'Next JS', count: projects.nextjs.length }
-  ], [projects]);
+  const projects = useMemo(() => [
+    ...featuredProjects,
+    ...Object.entries(existingProjects).flatMap(([category, items]) =>
+      items.map(project => ({ ...project, category }))
+    )
+  ], [existingProjects]);
 
-  const currentProjects = useMemo(() => {
-    if (activeCategory === 'all') {
-      return Object.values(projects).flat();
-    }
-    return projects[activeCategory] || [];
-  }, [activeCategory, projects]);
+  const categories = useMemo(() => [
+    { id: 'all', label: 'All Projects' },
+    { id: 'wordpress', label: 'WordPress' },
+    { id: 'backend', label: 'Backend' },
+    { id: 'react', label: 'React JS' },
+    { id: 'nextjs', label: 'Next JS' },
+    { id: 'vue', label: 'Vue JS' },
+    { id: 'shopify', label: 'Shopify' }
+  ].map(category => ({
+    ...category,
+    count: category.id === 'all' ? projects.length : projects.filter(project => project.category === category.id).length
+  })), [projects]);
+
+  const currentProjects = useMemo(() =>
+    activeCategory === 'all'
+      ? projects
+      : projects.filter(project => project.category === activeCategory),
+    [activeCategory, projects]
+  );
 
   const totalSlides = Math.ceil(currentProjects.length / itemsPerSlide);
 
@@ -453,8 +525,8 @@ const Work = () => {
   }, [currentProjects, currentIndex, itemsPerSlide]);
 
   return (
-    <div className='max-w-7xl mx-auto p-5 bg-gray-950 min-h-screen' id='work'>
-      <div className='pb-12 text-center'>
+    <div className='max-w-7xl mx-auto p-5 bg-gray-950 min-h-screen scroll-mt-24' id='work'>
+      <div className='pb-4 text-center'>
         <h2 className='bg-gradient-to-r from-orange-500 to-red-500 bg-clip-text text-transparent text-5xl mb-4 font-bold'>
           Portfolio
         </h2>
@@ -467,6 +539,7 @@ const Work = () => {
           {categories.map((category) => (
             <button
               key={category.id}
+              aria-pressed={activeCategory === category.id}
               onClick={() => handleCategoryChange(category.id)}
               className={`px-4 py-2 rounded-full transition-all duration-300 font-medium text-sm sm:text-base ${
                 activeCategory === category.id
@@ -506,7 +579,7 @@ const Work = () => {
         )}
 
         {/* Projects Grid */}
-        <div className='px-12'>
+        <div className='px-8 sm:px-12'>
           <div className={`grid gap-6 ${
             itemsPerSlide === 1 ? 'grid-cols-1' : 
             itemsPerSlide === 2 ? 'grid-cols-2' : 
@@ -514,7 +587,7 @@ const Work = () => {
           }`}>
             {visibleProjects.map((project, index) => (
               <ProjectCard 
-                key={`${activeCategory}-${currentIndex}-${index}`}
+                key={project.title}
                 project={project} 
                 index={currentIndex * itemsPerSlide + index}
                 isVisible={true}
@@ -523,9 +596,15 @@ const Work = () => {
           </div>
         </div>
 
+        {totalSlides > 1 && (
+          <p className="mt-6 text-center text-sm text-gray-300 sm:hidden" aria-live="polite">
+            {currentIndex + 1} / {totalSlides}
+          </p>
+        )}
+
         {/* Pagination Dots */}
         {totalSlides > 1 && (
-          <div className='flex justify-center mt-8 space-x-2'>
+          <div className='hidden sm:flex flex-wrap justify-center mt-8 gap-2'>
             {Array.from({ length: totalSlides }).map((_, index) => (
               <button
                 key={index}
