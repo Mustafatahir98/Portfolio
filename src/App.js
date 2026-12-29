@@ -12,8 +12,8 @@ function App() {
     <div>
       <Navbar/>
       <Hero/>
-      <Skills/>
       <About/>
+      <Skills/>
       <Work/>
       <Contact/>
       <Footer/>
