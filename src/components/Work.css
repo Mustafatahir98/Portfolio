@@ -1,0 +1,95 @@
+#work {
+  max-width: 1280px;
+  margin: auto;
+  padding: 56px 4% 72px;
+  scroll-margin-top: 70px;
+  color: #fafafa;
+  --accent: #ff813d;
+}
+.work-bar, .work-nav, .work-bar a, .work-tabs, .work-action, .work-track, .work-copy a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.work-bar, .work-copy a { justify-content: space-between; }
+.work-bar h2 { font-size: clamp(36px, 5vw, 62px); font-weight: 700; letter-spacing: -.055em; }
+.work-bar h2 span, .work-dialog a, .work-copy > span { color: var(--accent); }
+.work-nav span { font: 14px monospace; color: #b4b8c2; margin-right: 8px; }
+.work-bar button, .work-copy svg {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 1px solid #ffffff38;
+  border-radius: 50%;
+  background: #131419;
+  font-size: 25px;
+  transition: background .2s, transform .2s, color .2s;
+}
+.work-nav button:last-child, .work-bar button:hover, .work-card:hover h3 svg {
+  color: #160d08;
+  background: var(--accent);
+  border-color: transparent;
+}
+.work-bar button:hover { transform: translateY(-3px); }
+.work-tabs { gap: 24px; margin: 15px 0 28px; overflow-x: auto; border-bottom: 1px solid #292b31; }
+.work-tabs button { flex: none; color: #a3a7b3; padding: 12px 0; border-bottom: 2px solid transparent; }
+.work-tabs small { margin-left: 4px; font: 12px monospace; }
+.work-tabs button[aria-pressed=true], .work-tabs button:hover { color: var(--accent); border-color: currentColor; }
+.work-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 22px; }
+.work-card {
+  overflow: hidden;
+  border-radius: 20px;
+  background: #101218;
+  border: 1px solid #262932;
+  transition: border-color .25s, transform .25s;
+}
+.work-card:hover { transform: translateY(-4px); border-color: #ff813d85; }
+.work-cover { position: relative; display: block; width: 100%; aspect-ratio: 8/5; overflow: hidden; }
+.work-cover img, .work-cover video { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.work-cover video { position: absolute; inset: 0; opacity: 0; transition: opacity .3s; }
+.work-cover:hover video.playing { opacity: 1; }
+.work-action {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  border-radius: 30px;
+  padding: 8px 14px;
+  background: #090a10cc;
+  border: 1px solid #ffffff50;
+  backdrop-filter: blur(12px);
+  font-size: 13px;
+  font-weight: 600;
+}
+.work-action svg { color: var(--accent); }
+.work-copy { padding: 22px; }
+.work-copy > span { font: 12px monospace; text-transform: uppercase; letter-spacing: .09em; }
+.work-copy h3 { font-size: 23px; font-weight: 700; letter-spacing: -.035em; margin: 6px 0 12px; line-height: 1.15; }
+.work-copy svg { width: 36px; height: 36px; padding: 7px; flex: none; }
+.work-copy p { font-size: 15px; line-height: 1.6; color: #b7bdc9; }
+.work-track { margin: 20px auto 0; gap: 4px; max-width: 440px; }
+.work-track button { flex: 1; padding: 14px 0; }
+.work-track button::before { content: ""; display: block; height: 3px; background: #363944; border-radius: 3px; }
+.work-track button[aria-current]::before, .work-track button:hover::before { background: var(--accent); }
+.work-dialog { width: min(95vw,1200px); margin: auto; background: #12141b; color: white; border: 1px solid #ffffff33; border-radius: 18px; }
+.work-dialog::backdrop { background: #000c; backdrop-filter: blur(8px); }
+.work-dialog .work-bar { padding: 12px 16px; }
+.work-dialog a { margin-left: auto; white-space: nowrap; font-size: 14px; }
+.work-dialog button { flex: none; width: 40px; height: 40px; }
+.work-dialog iframe { width: 100%; height: 78dvh; background: white; }
+.work-dialog video { width: 100%; max-height: 76dvh; }
+body:has(.work-dialog[open]) { overflow: hidden; }
+#work :focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+@media (max-width: 1023px) { .work-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 767px) {
+  .work-grid { grid-template-columns: minmax(0,1fr); }
+  .work-nav { gap: 6px; }
+  .work-nav button { height: 42px; width: 42px; font-size: 21px; }
+  .work-nav span { margin: 0 3px; font-size: 12px; }
+  .work-tabs { gap: 18px; font-size: 14px; }
+  .work-track { display: none; }
+  .work-dialog .work-bar { font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .work-card:hover, .work-bar button:hover { transform: none; }
+}

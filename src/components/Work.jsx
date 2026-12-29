@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useCallback, useRef, useEffect } from 'react';
-import { FiArrowUpRight } from 'react-icons/fi';
+import { FiArrowUpRight, FiArrowLeft, FiArrowRight, FiPlay, FiMaximize2, FiX } from 'react-icons/fi';
 import proj1 from '../assets/proj1.jpg';
 import proj3 from '../assets/proj3.jpg';
 import proj5 from '../assets/proj5.jpg';
@@ -37,9 +37,16 @@ import milhousingNetwork from '../assets/milhousing-network.webp';
 import m1PerformanceGroup from '../assets/m1-performance-group.webp';
 import theAcctaxCompany from '../assets/the-acctax-company.webp';
 
+import stratskyeVideo from '../assets/stratskye-preview.mp4';
+import rotaryVideo from '../assets/rotary-preview.mp4';
+import milhousingVideo from '../assets/milhousing-preview.mp4';
+import m1Video from '../assets/m1-preview.mp4';
+import './Work.css';
+
 const featuredProjects = [
   {
     img: stratskye,
+    video: stratskyeVideo,
     title: "Stratskye",
     frameworks: "Next JS",
     category: "nextjs",
@@ -48,6 +55,7 @@ const featuredProjects = [
   },
   {
     img: whatTheTruck,
+    live: true,
     title: "What The Truck",
     frameworks: "React JS",
     category: "react",
@@ -56,6 +64,7 @@ const featuredProjects = [
   },
   {
     img: zenylitics,
+    live: true,
     title: "Zenylitics",
     frameworks: "WordPress",
     category: "wordpress",
@@ -64,6 +73,7 @@ const featuredProjects = [
   },
   {
     img: tasq,
+    live: true,
     title: "Tasq",
     frameworks: "Vue JS",
     category: "vue",
@@ -72,6 +82,7 @@ const featuredProjects = [
   },
   {
     img: rotaryHospitality,
+    video: rotaryVideo,
     title: "Rotary Hospitality",
     frameworks: "Shopify",
     category: "shopify",
@@ -80,6 +91,7 @@ const featuredProjects = [
   },
   {
     img: milhousingNetwork,
+    video: milhousingVideo,
     title: "MilHousing Network",
     frameworks: "WordPress",
     category: "wordpress",
@@ -88,6 +100,7 @@ const featuredProjects = [
   },
   {
     img: m1PerformanceGroup,
+    video: m1Video,
     title: "M1 Performance Group",
     frameworks: "WordPress",
     category: "wordpress",
@@ -96,6 +109,7 @@ const featuredProjects = [
   },
   {
     img: theAcctaxCompany,
+    live: true,
     title: "The Acctax Company",
     frameworks: "WordPress",
     category: "wordpress",
@@ -104,150 +118,104 @@ const featuredProjects = [
   },
 ];
 
-// Lazy Image Component with Intersection Observer
-const LazyImage = React.memo(({ src, alt, className, priority = false }) => {
-  const [isLoaded, setIsLoaded] = useState(false);
-  const [isInView, setIsInView] = useState(priority);
-  const [hasError, setHasError] = useState(false);
-  const imgRef = useRef(null);
+function Preview({ project, onClose }) {
+  const dialog = useRef(null);
 
   useEffect(() => {
-    if (priority) return; // Skip intersection observer for priority images
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsInView(true);
-          observer.disconnect();
-        }
-      },
-      {
-        threshold: 0.1,
-        rootMargin: '50px 0px', // Load images 50px before they enter viewport
-      }
-    );
-
-    if (imgRef.current) {
-      observer.observe(imgRef.current);
-    }
-
-    return () => observer.disconnect();
-  }, [priority]);
-
-  const handleLoad = useCallback(() => {
-    setIsLoaded(true);
-  }, []);
-
-  const handleError = useCallback(() => {
-    setHasError(true);
-    setIsLoaded(true);
+    const element = dialog.current;
+    element.showModal();
+    return () => element.close();
   }, []);
 
   return (
-    <div ref={imgRef} className={`${className} relative overflow-hidden`}>
-      {/* Placeholder while loading */}
-      {!isLoaded && (
-        <div className="absolute inset-0 bg-gray-800 animate-pulse flex items-center justify-center">
-          <div className="w-8 h-8 border-2 border-orange-500 border-t-transparent rounded-full animate-spin"></div>
-        </div>
-      )}
-      
-      {/* Error state */}
-      {hasError && (
-        <div className="absolute inset-0 bg-gray-800 flex items-center justify-center text-gray-400">
-          <div className="text-center">
-            <div className="text-2xl mb-2">📷</div>
-            <div className="text-sm">Image not available</div>
-          </div>
-        </div>
-      )}
-      
-      {/* Actual image */}
-      {(isInView || priority) && (
-        <img
-          src={src}
-          alt={alt}
-          className={`${className} transition-opacity duration-300 ${
-            isLoaded ? 'opacity-100' : 'opacity-0'
-          }`}
-          onLoad={handleLoad}
-          onError={handleError}
-          loading={priority ? 'eager' : 'lazy'}
-          decoding="async"
+    <dialog
+      ref={dialog}
+      className="work-dialog"
+      aria-label={project.title}
+      onCancel={onClose}
+      onClick={event => {
+        if (event.target === event.currentTarget) onClose();
+      }}
+    >
+      <div className="work-bar">
+        <strong>{project.title}</strong>
+        <a href={project.link} target="_blank" rel="noopener noreferrer">
+          Visit site <FiArrowUpRight />
+        </a>
+        <button aria-label="Close preview" onClick={onClose}><FiX /></button>
+      </div>
+      {project.live ? (
+        <iframe
+          title={project.title}
+          src={project.link}
+          sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
+          referrerPolicy="no-referrer"
         />
+      ) : (
+        <video src={project.video} autoPlay playsInline muted controls loop />
       )}
-    </div>
+    </dialog>
   );
-});
+}
 
-LazyImage.displayName = 'LazyImage';
-
-// Optimized Project Card Component
-const ProjectCard = React.memo(({ project, index, isVisible }) => {
-  // Only render if visible (for virtual scrolling effect)
-  if (!isVisible) {
-    return (
-      <div className="flex-shrink-0 w-full">
-        <div className="bg-gray-900 rounded-2xl h-96 animate-pulse"></div>
-      </div>
-    );
-  }
+function ProjectCard({ project, onPreview }) {
+  const clip = useRef(null);
+  const preview = project.live || project.video;
+  const cover = (
+    <>
+      <img src={project.img} alt={project.title} />
+      {project.video && (
+        <video ref={clip} src={project.video}
+          onPlaying={event => event.currentTarget.classList.add('playing')}
+          onPause={event => event.currentTarget.classList.remove('playing')} muted playsInline loop preload="none" aria-hidden="true" />
+      )}
+      {preview && (
+        <span className="work-action">
+          {project.live ? <FiMaximize2 /> : <FiPlay />}
+          {project.live ? 'Live preview' : 'Play demo'}
+        </span>
+      )}
+    </>
+  );
 
   return (
-    <div className="flex-shrink-0 w-full">
-      <div className="group relative h-full bg-gray-900 rounded-2xl overflow-hidden shadow-2xl transform transition-all duration-300 hover:scale-105 hover:shadow-3xl border border-gray-800">
-        <div className="relative aspect-[8/5] overflow-hidden">
-          {project.img ? (
-            <LazyImage
-              src={project.img}
-              alt={project.title}
-              className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-110"
-              priority={index < 3} // First 3 images load immediately
-            />
-          ) : (
-            <div className='bg-gray-800 w-full h-full flex items-center justify-center text-white text-xl font-semibold'>
-              {project.title}
-            </div>
-          )}
-        </div>
-
-        <div className="p-6">
-          <h3 className="text-xl font-bold text-white mb-3">
-            {project.link ? (
-              <a
-                href={project.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-between gap-2 hover:text-orange-400 focus-visible:text-orange-400 after:absolute after:inset-0"
-              >
-                {project.title}
-                <FiArrowUpRight aria-hidden="true" className="shrink-0 text-orange-400" />
-              </a>
-            ) : project.title}
-          </h3>
-
-          <div className="space-y-3">
-            <div className="flex flex-wrap gap-2">
-              {project.frameworks.split(', ').map((framework, idx) => (
-                <span key={idx} className="px-3 py-1 bg-orange-600/20 text-orange-400 rounded-full text-sm font-medium border border-orange-600/30">
-                  {framework}
-                </span>
-              ))}
-            </div>
-            
-            <p className="text-gray-300 text-sm leading-relaxed">
-              {project.description}
-            </p>
-          </div>
-        </div>
+    <article className="work-card">
+      {preview ? (
+        <button
+          className="work-cover"
+          aria-label={`Preview ${project.title}`}
+          onClick={() => onPreview(project)}
+          onMouseEnter={() => {
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+              clip.current?.play().catch(() => {});
+            }
+          }}
+          onMouseLeave={() => clip.current?.pause()}
+        >
+          {cover}
+        </button>
+      ) : project.link ? (
+        <a className="work-cover" href={project.link} target="_blank" rel="noopener noreferrer">{cover}</a>
+      ) : (
+        <div className="work-cover">{cover}</div>
+      )}
+      <div className="work-copy">
+        <span>{project.frameworks}</span>
+        <h3>
+          {project.link ? (
+            <a href={project.link} target="_blank" rel="noopener noreferrer">
+              {project.title} <FiArrowUpRight />
+            </a>
+          ) : project.title}
+        </h3>
+        <p>{project.description}</p>
       </div>
-    </div>
+    </article>
   );
-});
-
-ProjectCard.displayName = 'ProjectCard';
+}
 
 const Work = () => {
+  const [preview, setPreview] = useState(null);
   const [activeCategory, setActiveCategory] = useState('all');
   const [currentIndex, setCurrentIndex] = useState(0);
   const [itemsPerSlide, setItemsPerSlide] = useState(3);
@@ -504,6 +472,10 @@ const Work = () => {
 
   const totalSlides = Math.ceil(currentProjects.length / itemsPerSlide);
 
+  useEffect(() => {
+    setCurrentIndex(index => Math.min(index, Math.max(0, totalSlides - 1)));
+  }, [totalSlides]);
+
   const nextSlide = useCallback(() => {
     setCurrentIndex((prev) => (prev + 1) % totalSlides);
   }, [totalSlides]);
@@ -525,110 +497,47 @@ const Work = () => {
   }, [currentProjects, currentIndex, itemsPerSlide]);
 
   return (
-    <div className='max-w-7xl mx-auto p-5 bg-gray-950 min-h-screen scroll-mt-24' id='work'>
-      <div className='pb-4 text-center'>
-        <h2 className='bg-gradient-to-r from-orange-500 to-red-500 bg-clip-text text-transparent text-5xl mb-4 font-bold'>
-          Portfolio
-        </h2>
-        <p className='text-gray-300 text-lg lg:text-xl mb-8'>
-          Explore my work across different technologies and platforms
-        </p>
-        
-        {/* Category Tabs */}
-        <div className='flex flex-wrap justify-center gap-2 mb-8'>
-          {categories.map((category) => (
+    <section id="work" aria-label="Portfolio">
+      <div className="work-bar">
+        <h2>Portfolio<span>.</span></h2>
+        {totalSlides > 1 && (
+          <div className="work-nav">
+            <span aria-live="polite">{currentIndex + 1} / {totalSlides}</span>
+            <button onClick={prevSlide} aria-label="Previous slide"><FiArrowLeft /></button>
+            <button onClick={nextSlide} aria-label="Next slide"><FiArrowRight /></button>
+          </div>
+        )}
+      </div>
+      <div className="work-tabs">
+        {categories.map(category => (
+          <button
+            key={category.id}
+            aria-pressed={activeCategory === category.id}
+            onClick={() => handleCategoryChange(category.id)}
+          >
+            {category.label} <small>{category.count}</small>
+          </button>
+        ))}
+      </div>
+      <div className="work-grid">
+        {visibleProjects.map(project => (
+          <ProjectCard key={project.title} project={project} onPreview={setPreview} />
+        ))}
+      </div>
+      {totalSlides > 1 && (
+        <div className="work-track">
+          {Array.from({ length: totalSlides }, (_, index) => (
             <button
-              key={category.id}
-              aria-pressed={activeCategory === category.id}
-              onClick={() => handleCategoryChange(category.id)}
-              className={`px-4 py-2 rounded-full transition-all duration-300 font-medium text-sm sm:text-base ${
-                activeCategory === category.id
-                  ? 'bg-gradient-to-r from-orange-500 to-red-500 text-white shadow-lg transform scale-105'
-                  : 'bg-gray-800 text-gray-300 hover:bg-gray-700 hover:text-white'
-              }`}
-            >
-              {category.label}
-              <span className='ml-2 px-2 py-1 bg-gray-700 text-xs rounded-full'>
-                {category.count}
-              </span>
-            </button>
+              key={index}
+              onClick={() => setCurrentIndex(index)}
+              aria-current={index === currentIndex ? 'page' : undefined}
+              aria-label={`Go to slide ${index + 1}`}
+            />
           ))}
         </div>
-      </div>
-
-      {/* Slider Container */}
-      <div className='relative'>
-        {/* Navigation Buttons */}
-        {totalSlides > 1 && (
-          <>
-            <button
-              onClick={prevSlide}
-              className='absolute left-0 top-1/2 transform -translate-y-1/2 z-10 bg-gradient-to-r from-orange-500 to-red-500 text-white p-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-110'
-              aria-label="Previous slide"
-            >
-              ←
-            </button>
-            <button
-              onClick={nextSlide}
-              className='absolute right-0 top-1/2 transform -translate-y-1/2 z-10 bg-gradient-to-r from-orange-500 to-red-500 text-white p-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-110'
-              aria-label="Next slide"
-            >
-              →
-            </button>
-          </>
-        )}
-
-        {/* Projects Grid */}
-        <div className='px-8 sm:px-12'>
-          <div className={`grid gap-6 ${
-            itemsPerSlide === 1 ? 'grid-cols-1' : 
-            itemsPerSlide === 2 ? 'grid-cols-2' : 
-            'grid-cols-3'
-          }`}>
-            {visibleProjects.map((project, index) => (
-              <ProjectCard 
-                key={project.title}
-                project={project} 
-                index={currentIndex * itemsPerSlide + index}
-                isVisible={true}
-              />
-            ))}
-          </div>
-        </div>
-
-        {totalSlides > 1 && (
-          <p className="mt-6 text-center text-sm text-gray-300 sm:hidden" aria-live="polite">
-            {currentIndex + 1} / {totalSlides}
-          </p>
-        )}
-
-        {/* Pagination Dots */}
-        {totalSlides > 1 && (
-          <div className='hidden sm:flex flex-wrap justify-center mt-8 gap-2'>
-            {Array.from({ length: totalSlides }).map((_, index) => (
-              <button
-                key={index}
-                onClick={() => setCurrentIndex(index)}
-                className={`w-3 h-3 rounded-full transition-all duration-300 ${
-                  index === currentIndex
-                    ? 'bg-gradient-to-r from-orange-500 to-red-500 scale-125'
-                    : 'bg-gray-600 hover:bg-gray-500'
-                }`}
-                aria-label={`Go to slide ${index + 1}`}
-              />
-            ))}
-          </div>
-        )}
-      </div>
-
-      {/* Empty State */}
-      {currentProjects.length === 0 && (
-        <div className='text-center py-20'>
-          <p className='text-gray-400 text-lg'>No projects found in this category.</p>
-          <p className='text-gray-500 text-sm mt-2'>More projects coming soon!</p>
-        </div>
       )}
-    </div>
+      {preview && <Preview project={preview} onClose={() => setPreview(null)} />}
+    </section>
   );
 };
 
