@@ -32,6 +32,7 @@ import stratskye from '../assets/stratskye.webp';
 import whatTheTruck from '../assets/what-the-truck.webp';
 import zenylitics from '../assets/zenylitics.webp';
 import tasq from '../assets/tasq.webp';
+import saltyTeeBox from '../assets/salty-tee-box.webp';
 import rotaryHospitality from '../assets/rotary-hospitality.webp';
 import milhousingNetwork from '../assets/milhousing-network.webp';
 import m1PerformanceGroup from '../assets/m1-performance-group.webp';
@@ -79,6 +80,15 @@ const featuredProjects = [
     category: "vue",
     description: "An AI platform for oil and gas teams to search operational data, build models and automate workflows.",
     link: "https://tasq.io/"
+  },
+  {
+    img: saltyTeeBox,
+    live: true,
+    title: "Salty Tee Box",
+    frameworks: "WordPress, WooCommerce",
+    category: "wordpress",
+    description: "A golf apparel store with product collections, shopping cart and checkout for hats, polos and accessories.",
+    link: "https://saltyteebox.com/"
   },
   {
     img: rotaryHospitality,
