@@ -1,7 +1,7 @@
 import React from 'react';
 import { FiArrowDownRight, FiArrowUpRight, FiGithub, FiLinkedin, FiMail } from 'react-icons/fi';
 import { SiReact, SiNodedotjs, SiAmazonaws } from 'react-icons/si';
-import portrait from '../assets/Image.jfif';
+import portrait from '../assets/mustafa-tahir.jpg';
 
 export const email = 'mustafatahir14.mt@gmail.com';
 

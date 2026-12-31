@@ -146,7 +146,7 @@ body:has(#mobile-menu[open]) { overflow: hidden; }
   border: 2px solid #ffb177ac;
   box-shadow: 0 0 55px #ff813d29;
 }
-.portrait-mask img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.38); transform-origin: 50% 48%; }
+.portrait-mask img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 10%; transform: scale(1.45); transform-origin: 50% 10%; }
 .orbit, .orbit::before, .orbit::after { position: absolute; border-radius: 50%; }
 .orbit {
   inset: 2%;
